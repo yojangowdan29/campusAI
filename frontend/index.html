@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #1d4ed8, transparent 35%),
+                radial-gradient(circle at bottom right, #06b6d4, transparent 35%),
+                #07152f;
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 52px;
+            font-weight: 800;
+        }
+
+        header h1 span {
+            color: #19c7ff;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #dbeafe;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .chat-box {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 25px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            min-height: 480px;
+        }
+
+        .messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            padding: 18px;
+            border-radius: 18px;
+            line-height: 1.6;
+            max-width: 90%;
+            white-space: pre-wrap;
+        }
+
+        .bot {
+            background: rgba(147, 197, 253, 0.25);
+            align-self: flex-start;
+        }
+
+        .user {
+            background: #09b8ed;
+            align-self: flex-end;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        #question {
+            flex: 1;
+            padding: 17px;
+            border: none;
+            outline: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 16px;
+        }
+
+        #question::placeholder {
+            color: #cbd5e1;
+        }
+
+        button {
+            border: none;
+            border-radius: 15px;
+            padding: 15px 25px;
+            background: #08baf0;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #089dcc;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            min-height: 140px;
+            border-radius: 20px;
+            background: rgba(147, 197, 253, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(14, 165, 233, 0.45);
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .loading {
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 38px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .messages {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Welcome to <span>CampusAI</span></h1>
+    <p>Ask questions about your college, subjects, courses and campus.</p>
+</header>
+
+
+<main class="container">
+
+    <section class="chat-box">
+
+        <div id="messages" class="messages">
+
+            <div class="message bot">
+                👋 Hello! I'm CampusAI. How can I help you today?
+            </div>
+
+        </div>
+
+
+        <div class="input-area">
+
+            <input
+                id="question"
+                type="text"
+                placeholder="Ask CampusAI something..."
+                autocomplete="off"
+            >
+
+            <button onclick="sendMessage()">
+                Send 🚀
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <div class="cards">
+
+        <div class="card" onclick="showSubjects()">
+            <div class="card-icon">📚</div>
+            <div>Subjects</div>
+        </div>
+
+
+        <div class="card" onclick="showColleges()">
+            <div class="card-icon">🎓</div>
+            <div>College Information</div>
+        </div>
+
+
+        <div class="card" onclick="showUniversities()">
+            <div class="card-icon">🏫</div>
+            <div>Universities</div>
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+    /*
+        CAMPUSAI API
+
+        Your FastAPI backend runs on port 8000.
+
+        Your frontend runs on port 5500.
+    */
+
+    const API_BASE = "http://127.0.0.1:8000";
+
+
+    // --------------------------------------------------
+    // ADD MESSAGE TO CHAT
+    // --------------------------------------------------
+
+    function addMessage(text, type = "bot") {
+
+        const messages = document.getElementById("messages");
+
+        const message = document.createElement("div");
+
+        message.className = "message " + type;
+
+        message.textContent = text;
+
+        messages.appendChild(message);
+
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+
+    // --------------------------------------------------
+    // FORMAT JSON DATA
+    // --------------------------------------------------
+
+    function formatData(data) {
+
+        if (Array.isArray(data)) {
+
+            if (data.length === 0) {
+                return "No data found.";
+            }
+
+            return data.map((item, index) => {
+
+                if (typeof item === "string") {
+                    return `${index + 1}. ${item}`;
+                }
+
+                if (typeof item === "object") {
+
+                    return `${index + 1}. ` +
+                        Object.entries(item)
+                            .map(([key, value]) => `${key}: ${value}`)
+                            .join(" | ");
+                }
+
+                return `${index + 1}. ${item}`;
+
+            }).join("\n");
+        }
+
+
+        if (typeof data === "object" && data !== null) {
+
+            return Object.entries(data)
+                .map(([key, value]) => {
+
+                    if (Array.isArray(value)) {
+
+                        return `${key}:\n` +
+                            formatData(value);
+
+                    }
+
+                    if (typeof value === "object" && value !== null) {
+
+                        return `${key}:\n` +
+                            formatData(value);
+
+                    }
+
+                    return `${key}: ${value}`;
+
+                })
+                .join("\n");
+        }
+
+
+        return String(data);
+    }
+
+
+    // --------------------------------------------------
+    // GET DATA FROM BACKEND
+    // --------------------------------------------------
+
+    async function getData(endpoint) {
+
+        try {
+
+            const response = await fetch(API_BASE + endpoint);
+
+            if (!response.ok) {
+
+                const errorData = await response.json()
+                    .catch(() => null);
+
+                throw new Error(
+                    errorData?.detail ||
+                    `Server error: ${response.status}`
+                );
+            }
+
+
+            return await response.json();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            throw error;
+        }
+    }
+
+
+    // --------------------------------------------------
+    // SUBJECTS
+    // --------------------------------------------------
+
+    async function showSubjects() {
+
+        addMessage("What subjects are available?", "user");
+
+        addMessage("📚 Loading subjects...", "bot");
+
+        try {
+
+            const data = await getData("/subjects");
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "📚 Subjects from your subjects.json:\n\n" +
+                formatData(data),
+                "bot"
+            );
+
+        }
+
+        catch (error) {
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "❌ Could not load subjects.\n\n" +
+                error.message,
+                "bot"
+            );
+        }
+    }
+
+
+    // --------------------------------------------------
+    // COLLEGES
+    // --------------------------------------------------
+
+    async function showColleges() {
+
+        addMessage("What colleges are available?", "user");
+
+        addMessage("🎓 Loading colleges...", "bot");
+
+        try {
+
+            const data = await getData("/colleges");
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "🎓 College Information from your colleges.json:\n\n" +
+                formatData(data),
+                "bot"
+            );
+
+        }
+
+        catch (error) {
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "❌ Could not load colleges.\n\n" +
+                error.message,
+                "bot"
+            );
+        }
+    }
+
+
+    // --------------------------------------------------
+    // UNIVERSITIES
+    // --------------------------------------------------
+
+    async function showUniversities() {
+
+        addMessage("What universities are available?", "user");
+
+        addMessage("🏫 Loading universities...", "bot");
+
+        try {
+
+            const data =
+                await getData("/universities");
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "🏫 University Information from your universities.json:\n\n" +
+                formatData(data),
+                "bot"
+            );
+
+        }
+
+        catch (error) {
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "❌ Could not load universities.\n\n" +
+                error.message,
+                "bot"
+            );
+        }
+    }
+
+
+    // --------------------------------------------------
+    // AI CHAT
+    // --------------------------------------------------
+
+    async function sendMessage() {
+
+        const input =
+            document.getElementById("question");
+
+        const question =
+            input.value.trim();
+
+
+        if (!question) {
+            return;
+        }
+
+
+        addMessage(question, "user");
+
+        input.value = "";
+
+
+        addMessage("🤖 CampusAI is thinking...", "bot");
+
+
+        try {
+
+            const response = await fetch(
+                API_BASE + "/chat",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: question
+                    })
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Something went wrong."
+                );
+            }
+
+
+            let answer = "";
+
+
+            if (data.response) {
+                answer = data.response;
+            }
+
+            else if (data.message) {
+                answer = data.message;
+            }
+
+            else {
+                answer = formatData(data);
+            }
+
+
+            addMessage(
+                "🤖 " + answer,
+                "bot"
+            );
+
+        }
+
+        catch (error) {
+
+            const messages =
+                document.getElementById("messages");
+
+            messages.lastElementChild.remove();
+
+            addMessage(
+                "❌ AI assistant error:\n\n" +
+                error.message,
+                "bot"
+            );
+        }
+    }
+
+
+    // --------------------------------------------------
+    // ENTER KEY
+    // --------------------------------------------------
+
+    document
+        .getElementById("question")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                sendMessage();
+            }
+        });
+
+
+</script>
+
+</body>
+</html>

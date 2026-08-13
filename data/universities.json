@@ -1,0 +1,161 @@
+{
+  "state": "Karnataka",
+  "universities": [
+    {
+      "name": "Visvesvaraya Technological University",
+      "short_name": "VTU",
+      "type": "Public"
+    },
+
+    {
+      "name": "Adichunchanagiri University",
+      "short_name": "ACU",
+      "type": "Private"
+    },
+    {
+      "name": "Alliance University",
+      "short_name": "AU",
+      "type": "Private"
+    },
+    {
+      "name": "Amity University Karnataka",
+      "short_name": "AUK",
+      "type": "Private"
+    },
+    {
+      "name": "Atria University",
+      "short_name": "Atria",
+      "type": "Private"
+    },
+    {
+      "name": "Azim Premji University",
+      "short_name": "APU",
+      "type": "Private"
+    },
+    {
+      "name": "Chanakya University",
+      "short_name": "CU",
+      "type": "Private"
+    },
+    {
+      "name": "CMR University",
+      "short_name": "CMRU",
+      "type": "Private"
+    },
+    {
+      "name": "Dayananda Sagar University",
+      "short_name": "DSU",
+      "type": "Private"
+    },
+    {
+      "name": "Garden City University",
+      "short_name": "GCU",
+      "type": "Private"
+    },
+    {
+      "name": "G M University",
+      "short_name": "GMU",
+      "type": "Private"
+    },
+    {
+      "name": "JSS Science and Technology University",
+      "short_name": "JSS STU",
+      "type": "Private"
+    },
+    {
+      "name": "Khaja Bandanawaz University",
+      "short_name": "KBNU",
+      "type": "Private"
+    },
+    {
+      "name": "Kishkinda University",
+      "short_name": "KU",
+      "type": "Private"
+    },
+    {
+      "name": "KLE Technological University",
+      "short_name": "KLE Tech",
+      "type": "Private"
+    },
+    {
+      "name": "M S Ramaiah University of Applied Sciences",
+      "short_name": "MSRUAS",
+      "type": "Private"
+    },
+    {
+      "name": "New Horizon University",
+      "short_name": "NHU",
+      "type": "Private"
+    },
+    {
+      "name": "PES University",
+      "short_name": "PESU",
+      "type": "Private"
+    },
+    {
+      "name": "Presidency University",
+      "short_name": "Presidency",
+      "type": "Private"
+    },
+    {
+      "name": "Rai Technology University",
+      "short_name": "RTU",
+      "type": "Private"
+    },
+    {
+      "name": "REVA University",
+      "short_name": "REVA",
+      "type": "Private"
+    },
+    {
+      "name": "RV University",
+      "short_name": "RVU",
+      "type": "Private"
+    },
+    {
+      "name": "Sapthagiri NPS University",
+      "short_name": "SNPSU",
+      "type": "Private"
+    },
+    {
+      "name": "Sharnbasva University",
+      "short_name": "SU",
+      "type": "Private"
+    },
+    {
+      "name": "Shri Dharmasthala Manjunatheshwara University",
+      "short_name": "SDM University",
+      "type": "Private"
+    },
+    {
+      "name": "Sri Jagadhguru Murugarajendra University",
+      "short_name": "SJMU",
+      "type": "Private"
+    },
+    {
+      "name": "Sri Sathya Sai University for Human Excellence",
+      "short_name": "SSSUHE",
+      "type": "Private"
+    },
+    {
+      "name": "Srinivas University",
+      "short_name": "SU",
+      "type": "Private"
+    },
+    {
+      "name": "St. Joseph's University",
+      "short_name": "SJU",
+      "type": "Private"
+    },
+    {
+      "name": "T. John University",
+      "short_name": "TJU",
+      "type": "Private"
+    },
+    {
+      "name": "Vidyashilp University",
+      "short_name": "VU",
+      "type": "Private"
+    }
+  ]
+}

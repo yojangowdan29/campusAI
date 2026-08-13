@@ -1,0 +1,44 @@
+{
+  "subjects": [
+    {
+      "name": "Database Management Systems",
+      "short_name": "DBMS",
+      "branch": "CSE"
+    },
+    {
+      "name": "Data Structures",
+      "short_name": "DS",
+      "branch": "CSE"
+    },
+    {
+      "name": "Operating Systems",
+      "short_name": "OS",
+      "branch": "CSE"
+    },
+    {
+      "name": "Computer Networks",
+      "short_name": "CN",
+      "branch": "CSE"
+    },
+    {
+      "name": "Computer Organization and Architecture",
+      "short_name": "COA",
+      "branch": "CSE"
+    },
+    {
+      "name": "Python Programming",
+      "short_name": "Python",
+      "branch": "CSE"
+    },
+    {
+      "name": "Java Programming",
+      "short_name": "Java",
+      "branch": "CSE"
+    },
+    {
+      "name": "Software Engineering",
+      "short_name": "SE",
+      "branch": "CSE"
+    }
+  ]
+}
